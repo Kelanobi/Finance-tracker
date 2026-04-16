@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kelan Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@700;800&family=Public+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="config.js"></script>
+    <script src="auth.js"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="login.js" defer></script>
+  </head>
+  <body class="login-page">
+    <main class="login-shell">
+      <section class="login-card">
+        <div class="auth-brand">
+          <span class="brand-mark material-symbols-outlined">account_balance_wallet</span>
+          <h1>Kelan</h1>
+          <p id="authSubtitle">Sign in to your personal finance account</p>
+        </div>
+
+        <div class="auth-mode-tabs" aria-label="Authentication mode">
+          <button class="pill active" type="button" data-auth-mode="login">Sign In</button>
+          <button class="pill" type="button" data-auth-mode="signup">Create Account</button>
+        </div>
+
+        <div class="auth-panel dedicated-auth-panel">
+          <div id="googleButton" class="google-button-host"></div>
+          <p id="googleStatus" class="google-config-note"></p>
+
+          <div class="auth-divider"><span>Or use email</span></div>
+          <p class="manual-login-note">Google sign-in does not share your Google password. To sign in manually with the same email, create a Kelan password once from Create Account.</p>
+
+          <form class="form-grid" data-auth-form="login">
+            <label class="field auth-field">Email address
+              <span class="input-shell"><span class="material-symbols-outlined">mail</span><input name="email" type="email" autocomplete="email" required placeholder="name@example.com"></span>
+            </label>
+            <label class="field auth-field">Password
+              <span class="input-shell password-shell">
+                <span class="material-symbols-outlined">lock</span>
+                <input name="password" type="password" autocomplete="current-password" required placeholder="********">
+                <button class="password-toggle" type="button" data-toggle-password aria-label="Show password">
+                  <span class="material-symbols-outlined">visibility</span>
+                </button>
+              </span>
+            </label>
+            <div class="login-options">
+              <label class="choice compact-choice"><input type="checkbox" name="remember"><span>Keep me signed in</span></label>
+              <button class="text-link reset-link" type="button" data-forgot-password>Forgot password?</button>
+            </div>
+            <button class="button primary full" type="submit">Sign In <span class="material-symbols-outlined">arrow_forward</span></button>
+          </form>
+
+          <form class="form-grid" data-auth-form="signup" hidden>
+            <label class="field auth-field">Email address
+              <span class="input-shell"><span class="material-symbols-outlined">mail</span><input name="email" type="email" autocomplete="email" required placeholder="name@example.com"></span>
+            </label>
+            <label class="field auth-field">Password
+              <span class="input-shell password-shell">
+                <span class="material-symbols-outlined">lock</span>
+                <input name="password" type="password" minlength="6" autocomplete="new-password" required placeholder="********">
+                <button class="password-toggle" type="button" data-toggle-password aria-label="Show password">
+                  <span class="material-symbols-outlined">visibility</span>
+                </button>
+              </span>
+            </label>
+            <label class="choice compact-choice">
+              <input type="checkbox" required>
+              <span>I agree to the <strong>Terms of Service</strong> and <strong>Privacy Policy</strong></span>
+            </label>
+            <button class="button primary full" type="submit">Create Account <span class="material-symbols-outlined">arrow_forward</span></button>
+          </form>
+        </div>
+
+        <p class="login-footnote">Each signed-in account gets its own local Kelan profile on this browser.</p>
+      </section>
+    </main>
+  </body>
+</html>
